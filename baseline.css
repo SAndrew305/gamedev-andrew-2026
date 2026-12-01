@@ -106,6 +106,14 @@ td {
     text-align: center;
 }
 
+.container {
+    max-width: auto;
+    margin: 0 auto;
+    border: 2px solid var(--color-border);
+    background-color: #fff;
+    padding: 25px 40px;
+}
+
 .notes {
     margin-top: 2rem;
     padding: 1rem;
