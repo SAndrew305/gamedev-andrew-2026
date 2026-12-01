@@ -6,41 +6,40 @@
         <title>t1a21</title>
         <link rel="stylesheet" href="../baseline.css" />
         <script src="../theme.js" defer></script>
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> <!-- dependency for onPageLoad and .hide -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <!-- dependency for onPageLoad and .hide -->
 
         <script>
-            $(document).ready(function() { // onPageLoad
+            $(document).ready(function () {
+                // onPageLoad
                 $(".originalAssignment").hide();
-                buttonContextOg = document.getElementById('buttonContextOg'); // assigns the value to the variable. since it is already declared at page load, when the page finishes loading, the value is assigned.
+                buttonContextOg = document.getElementById("buttonContextOg"); // assigns the value to the variable. since it is already declared at page load, when the page finishes loading, the value is assigned.
             });
 
             let buttonContextOg; // creates the variable. since this is the heading, this executes first, meaning that the value if assigned, returns null
             console.log(buttonContextOg);
             let codeShowing = false;
-            
+
             // console.log is just for checking to make sure the values are assigned properly.
 
             function showOriginal() {
-                console.log('Function called');
-                console.log('Current State:', codeShowing);
+                console.log("Function called");
+                console.log("Current State:", codeShowing);
 
-
-                if (codeShowing == false){
-                    $('.originalAssignment').show();
-                    buttonContextOg.textContent = 'Hide Original Assignment';
+                if (codeShowing == false) {
+                    $(".originalAssignment").show();
+                    buttonContextOg.textContent = "Hide Original Assignment";
                     codeShowing = true;
-                    console.log('Post-Execution State:', codeShowing);
-                }
-                else if (codeShowing == true) {
-                    $('.originalAssignment').hide();
-                    buttonContextOg.textContent = 'Show Original Assignment';
+                    console.log("Post-Execution State:", codeShowing);
+                } else if (codeShowing == true) {
+                    $(".originalAssignment").hide();
+                    buttonContextOg.textContent = "Show Original Assignment";
                     codeShowing = false;
-                    console.log('Post-Execution State:', codeShowing);
+                    console.log("Post-Execution State:", codeShowing);
                 }
             }
-
         </script>
-        
+    </head>
     <body>
         <main>
             <h1 align="center">t2a21 - encoding</h1>

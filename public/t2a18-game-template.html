@@ -18,24 +18,15 @@
             function myHitOther(my1, my2) {
                 // refactored to include declarations
                 let left1 = parseInt(document.getElementById(my1).style.left);
-                let right1 =
-                    left1 + parseInt(document.getElementById(my1).style.width);
+                let right1 = left1 + parseInt(document.getElementById(my1).style.width);
                 let top1 = parseInt(document.getElementById(my1).style.top);
-                let bottom1 =
-                    top1 + parseInt(document.getElementById(my1).style.height);
+                let bottom1 = top1 + parseInt(document.getElementById(my1).style.height);
                 let left2 = parseInt(document.getElementById(my2).style.left);
-                let right2 =
-                    left2 + parseInt(document.getElementById(my2).style.width);
+                let right2 = left2 + parseInt(document.getElementById(my2).style.width);
                 let top2 = parseInt(document.getElementById(my2).style.top);
-                let bottom2 =
-                    top2 + parseInt(document.getElementById(my2).style.height);
+                let bottom2 = top2 + parseInt(document.getElementById(my2).style.height);
 
-                if (
-                    right1 >= left2 &&
-                    bottom1 >= top2 &&
-                    left1 <= right2 &&
-                    top1 <= bottom2
-                ) {
+                if (right1 >= left2 && bottom1 >= top2 && left1 <= right2 && top1 <= bottom2) {
                     return true;
                 }
                 return false;
@@ -74,25 +65,25 @@
                     let img = document.getElementById("myImg01");
                     img.style.top = parseInt(img.style.top) - 10 + "px";
                     myCheckHit(); // checks for all collisions
-                    myCheckBounds() // prevents the img from escaping confinement
+                    myCheckBounds(); // prevents the img from escaping confinement
                 }
                 if (e.key === "ArrowDown" || e.key === "S" || e.key === "s") {
                     let img = document.getElementById("myImg01");
                     img.style.top = parseInt(img.style.top) + 10 + "px";
-                    myCheckHit(); 
-                    myCheckBounds()
+                    myCheckHit();
+                    myCheckBounds();
                 }
                 if (e.key === "ArrowRight" || e.key === "D" || e.key === "d") {
                     let img = document.getElementById("myImg01");
                     img.style.left = parseInt(img.style.left) + 10 + "px";
-                    myCheckHit(); 
-                    myCheckBounds()
+                    myCheckHit();
+                    myCheckBounds();
                 }
                 if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
                     let img = document.getElementById("myImg01");
                     img.style.left = parseInt(img.style.left) - 10 + "px";
                     myCheckHit();
-                    myCheckBounds()
+                    myCheckBounds();
                 }
             };
 
@@ -115,36 +106,21 @@
             <!-- PUT. THIS ALL. IN A CONTAINER, FOR THE LOVE OF GOD.-->
 
             <!-- placeholder images: swap myImage01.jpg / myImage02.jpg for real sprites. -->
-            <div
-                class="container"
-                style="position: relative; width: 850px; height: 200px"
-            >
+            <div class="container" style="position: relative; width: 850px; height: 200px">
                 <img
                     id="myImg01"
-                    style="
-                        position: absolute;
-                        width: 100px;
-                        height: 80px;
-                        top: 0px;
-                        left: 0px;
-                    "
+                    style="position: absolute; width: 100px; height: 80px; top: 0px; left: 0px"
                     src="images/primary_t2a18.png"
                 />
                 <img
                     id="myImg02"
-                    style="
-                        position: absolute;
-                        width: 100px;
-                        height: 80px;
-                        top: 100px;
-                        left: 250px;
-                    "
+                    style="position: absolute; width: 100px; height: 80px; top: 100px; left: 250px"
                     src="images/obstruction_t2a18.png"
                 />
             </div>
             <p>
-                Use the buttons below to scroll the background or move the first
-                image right. When the two images collide, you lose!
+                Use the buttons below to scroll the background or move the first image right. When
+                the two images collide, you lose!
             </p>
             <hr />
 
@@ -155,11 +131,7 @@
                 onclick="
                     {
                         document.getElementById('myImg01').style.left =
-                            parseInt(
-                                document.getElementById('myImg01').style.left,
-                            ) +
-                            30 +
-                            'px';
+                            parseInt(document.getElementById('myImg01').style.left) + 30 + 'px';
                         myCheckHit(); // checks for all collisions
                     }
                 "
@@ -170,8 +142,7 @@
         </main>
         <script>
             // Display the document last modified date.
-            document.getElementById("lastModified").textContent =
-                document.lastModified;
+            document.getElementById("lastModified").textContent = document.lastModified;
         </script>
     </body>
 </html>
