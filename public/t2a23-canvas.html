@@ -26,8 +26,8 @@
                         myContext.beginPath();
                         myContext.lineWidth = 3;
                         myContext.strokeStyle = 'black';
-                        myContext.moveTo(20, 20); // start (x, y)
-                        myContext.lineTo(150, 20); // end (x, y)
+                        myContext.moveTo(20, 20);
+                        myContext.lineTo(150, 20); 
                         myContext.stroke();
 
                         // rectangle
@@ -41,10 +41,21 @@
                         myContext.arc(220, 80, 40, 0, 2 * 3.14159); // (x, y, radius, start, end)
                         myContext.stroke();
 
+                        // triangle (programmer addition)
+                        myContext.beginPath();
+                        myContext.lineWidth = 4
+                        myContext.strokeStyle = 'red'
+                        myContext.moveTo(150, 150); // start point
+                        myContext.lineTo(75, 225);
+                        myContext.lineTo(150, 225);
+                        myContext.lineTo(150, 150); // end point
+                        myContext.stroke();
+
+
                         // text
-                        myContext.fillStyle = 'cyan';
+                        myContext.fillStyle = 'white';
                         myContext.font = '24px Arial';
-                        myContext.fillText('[as]', 30, 100); // (text, x, y)
+                        myContext.fillText('[404]', 30, 100); // (text, x, y)
                     }
                 "
             />
