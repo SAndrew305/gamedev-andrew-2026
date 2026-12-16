@@ -1,131 +1,326 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>t2a27</title>
+        <link rel="stylesheet" href="../baseline.css" />
+        <script src="../theme.js" defer></script>
+    </head>
+    <script>
+        // global variables here
 
+        let myGlobalX = 0;
+        let myClock;
+        let myTimer01;
+        let myTimer02;
 
-<body id="myBody" onLoad="{
+        let player;
 
-  clearInterval(myTimer02)
-  myTimer02 = setInterval(function(){
-     let my02x = Math.floor((Math.random() * 20) - 9) 
-     let my02y = Math.floor((Math.random() * 20) - 9) 
-     document.getElementById('myImg02').style.left = parseInt(document.getElementById('myImg02').style.left) + my02x + 'px'
-     document.getElementById('myImg02').style.top  = parseInt(document.getElementById('myImg02').style.top)  + my02y + 'px'
-     myCheckHit()     // checks for all collisions
-  }, 50)
+        let obstacles;
+        let randObstacle;
 
+        // global functions here
+        function myHitOther(m1, m2) {
+            let m1ID = document.getElementById(m1);
+            let m2ID = document.getElementById(m2);
 
-}" style="background-repeat:repeat; background-size: 80%" background="myBackground01.jpg">
+            let l1 = parseInt(m1ID.style.left);
+            let r1 = l1 + parseInt(m1ID.style.width);
+            let t1 = parseInt(m1ID.style.top);
+            let b1 = t1 + parseInt(m1ID.style.height);
+            let l2 = parseInt(m2ID.style.left);
+            let r2 = l2 + parseInt(m2ID.style.width);
+            let t2 = parseInt(m2ID.style.top);
+            let b2 = t2 + parseInt(m2ID.style.height);
+            if (r1 >= l2 && b1 >= t2 && l1 <= r2 && t1 <= b2) {
+                return true;
+            }
+        }
 
-<h1 align=center><font color=red>t2a27-random-fred.html</font></h1>
+        // old myCheckHit logic
+        function myCheckHit() {
+            for (let i = 0; i < obstacles.length; i++) {
+                if (
+                    myHitOther("myImg01", obstacles[i] || "myImg01", "myImg02")
+                ) {
+                    player.style.top = "190px";
+                    player.style.left = "50px";
+                    return;
+                }
+                /*if (myHitOther(randObstacle, obstacles[i])) {
+                    document.getElementById("myImg02").style.top = "0px";
+                    document.getElementById("myImg02").style.left = "0px";
+                    return;
+                }*/
+            }
 
+            if (myHitOther("myImg01", "myImg04")) {
+                alert("You Win, now go to the next level");
+                player.style.left = "20px";
+                // location = "https://www.google.ca";
+            }
+        }
 
-<script>
+        // new MyCheckHit
+        function hitCheck(obj1, obj2, obj1PosX, obj1PosY) {
+            if (!Array.isArray(obj2)) {
+                obj2 = [obj2];
+            }
+            for (let i = 0; i < obj2.length; i++) {
+                let obj2t = typeof obj2[i] === "string" ? obj2[i] : obj2[i].id; // ternary operator ? = true, : = false. if value is null return :
+                if (myHitOther(obj1.id, obj2t)) {
+                    obj1.style.left = obj1PosX + "px";
+                    obj1.style.top = obj1PosY + "px";
+                    return;
+                }
+            }
+        }
 
-   // global variables here
-   let myGlobalX = 0
-   let myClock
-   let myTimer01
-   let myTimer02
+        function hitCheckWin(obj1, obj2, obj1PosX, obj1PosY) {
+            if (!Array.isArray(obj2)) {
+                obj2 = [obj2];
+            }
 
+            for (let i = 0; i < obj2.length; i++) {
+                if (myHitOther(obj1.id, obj2)) {
+                    alert("You Win, now go to the next level");
+                    obj1.style.left = obj1PosX + "px";
+                    obj1.style.top = obj1PosY + "px";
+                    // location = "https://www.google.ca";
+                    return;
+                }
+            }
+        }
 
-   // global functions here
-function myHitOther(my1,my2){
-   left1   = parseInt(document.getElementById(my1).style.left)
-   right1  = left1 + parseInt(document.getElementById(my1).style.width)
-   top1    = parseInt(document.getElementById(my1).style.top)   
-   bottom1 = top1   + parseInt(document.getElementById(my1).style.height)
-   left2   = parseInt(document.getElementById(my2).style.left)
-   right2  = left2 + parseInt(document.getElementById(my2).style.width)
-   top2    = parseInt(document.getElementById(my2).style.top)   
-   bottom2 = top2   + parseInt(document.getElementById(my2).style.height)
-   if ((right1  >=  left2  ) &&      	   
-       (bottom1 >=  top2   ) &&
-       (left1   <=  right2 ) &&
-       (top1    <=  bottom2) ){
-       return true
-   }
-}
+        function hitCheckNoPos(obj1, obj2) {
+            if (Array.isArray(obj2)) {
+                for (let i = 0; i < obj2.length; i++) {
+                    if (myHitOther(obj1, obj2[i])) {
+                        obj1.style.left = 0 + "px";
+                        obj1.style.top = 0 + "px";
+                        return;
+                    }
+                }
+            } else {
+                if (myHitOther(obj1, obj2)) {
+                    obj1.style.left = 0 + "px";
+                    obj1.style.top = 0 + "px";
+                    return;
+                }
+            }
+        }
 
+        // create entire checkBounds function atp
+        function checkBounds(obj1) {
+            const container = document.querySelector(".container");
 
-function myCheckHit(){
+            // object variables
+            let x = parseFloat(obj1.style.left);
+            let y = parseFloat(obj1.style.top);
 
-   if ( myHitOther('myImg01','myImg02') ){
-       //alert('you lose')
-      document.getElementById('myImg01').style.left = '20px'
-   }   
-   
-   if ( myHitOther('myImg01','myImg03') ){
-       //alert('you lose')
-      document.getElementById('myImg01').style.left = '20px'
-   }   
-   
+            let maxX = container.clientWidth - obj1.offsetWidth;
+            let maxY = container.clientHeight - obj1.offsetHeight;
 
+            // object remains in container retaining original position
+            if (x < 0) obj1.style.left = "0px";
+            if (x > maxX) obj1.style.left = maxX + "px";
+            if (y < 0) obj1.style.top = "0px";
+            if (y > maxY) obj1.style.top = maxY + "px";
+        }
 
-   // YOU WIN and go to next level!
-   if ( myHitOther('myImg01','myImg04') ){
-       alert('You Win, now go to the next level')
-      document.getElementById('myImg01').style.left = '20px'
-      location = 'https://www.google.ca'
-   }
+        function randBoundCheck() {
+            const container = document.querySelector(".container");
 
-   // more if statements here
+            // randObstacle variables
+            let x2 = parseFloat(randObstacle.style.left);
+            let y2 = parseFloat(randObstacle.style.top);
 
+            let maxX2 = container.clientWidth - randObstacle.offsetWidth;
+            let maxY2 = container.clientHeight - randObstacle.offsetHeight;
 
-   // checking for window boundaries
+            // contain randObstacle in div
+            // theres a better way to do this but i've run out of time here
+            if (x2 < 0) randObstacle.style.left = "1px";
+            if (x2 > maxX2) randObstacle.style.left = maxX2 + 1 + "px";
 
-  if( parseInt(document.getElementById('myImg01').style.left) > window.innerWidth - document.getElementById('myImg01').width ){
-       document.getElementById('myImg01').style.left = '10px'
-   }
+            if (y2 < 0) randObstacle.style.top = "1px";
+            if (y2 > maxY2) randObstacle.style.top = maxY2 + 1 + "px";
+        }
 
-  if( parseInt(document.getElementById('myImg02').style.left) > window.innerWidth - document.getElementById('myImg02').width ){
-       document.getElementById('myImg02').style.left = (window.innerWidth / 2) + 'px'
-   }
+        let pTopParse;
+        let pLeftParse;
 
+        // keypress movement logic
+        document.onkeydown = function (e) {
+            e = e || window.event;
+            if (e.key === "W" || e.key === "w") {
+                movePlayer(0, -10);
+            }
+            if (e.key === "S" || e.key === "s") {
+                movePlayer(0, 10);
+            }
+            if (e.key === "D" || e.key === "d") {
+                movePlayer(10, 0);
+            }
+            if (e.key === "A" || e.key === "a") {
+                movePlayer(-10, 0);
+            }
+        };
 
-}
+        // simplified movement logic
+        function movePlayer(x, y) {
+            let pTopParse = parseInt(player.style.top);
+            let pLeftParse = parseInt(player.style.left);
 
+            player.style.top = pTopParse + y + "px";
+            player.style.left = pLeftParse + x + "px";
 
-</script>
+            // current order is:
+            // bounds > win condition > obstacle collision
+            checkBounds(player);
+            hitCheckWin(player, "myImg04", 50, 190);
+            hitCheck(player, obstacles, 50, 190);
+        }
+    </script>
 
+    <body
+        id="myBody"
+        onLoad="{
+        	clearInterval(myTimer01);
+            
+			myTimer01 = setInterval(
+                function() {
+                    let oldLeft = parseInt(randObstacle.style.left);
+                    let oldTop = parseInt(randObstacle.style.top);
 
+                    let xRand = Math.round((Math.random() * 20) - 9);
+                    let yRand = Math.round((Math.random() * 20) - 9);
 
+                    randObstacle.style.left = (oldLeft + xRand) + 'px';
+                    randObstacle.style.top = (oldTop + yRand) + 'px';
+                    
+                    randObstacle.style.left = (parseInt(randObstacle.style.left) + xRand) + 'px'
+                    randObstacle.style.top  = (parseInt(randObstacle.style.top) + yRand) + 'px'
+                    checkBounds(randObstacle);   // checks for div border  
+                    hitCheck(player, randObstacle, 50, 190); // checks for player collision
+         	    
+                    hitCheck(randObstacle, obstacles, oldLeft, oldTop); // checks for object collision
+                },
+            50)
+      }"
+    >
+        <h1 align="center"><font color="red">t2a27-random-fred.html</font></h1>
 
-<input type=button value="Auto Background Left" onclick="{
-  clearInterval(myClock)
-  let myTemp = '100px 0px'
-  myClock = setInterval(function(){
-      myGlobalX -= 5
-      myTemp =  myGlobalX + 'px 0px'
-      document.getElementById('myBody').style.backgroundPosition = myTemp
-  }, 100)
-    
-}">
+        <main>
+            <div
+                class="container"
+                style="position: relative; width: 850px; height: 500px"
+            >
+                <img
+                    id="myImg01"
+                    src="images/player_generic.png"
+                    title="myImg01"
+                    style="
+                        position: absolute;
+                        width: 80px;
+                        height: 80px;
+                        left: 50px;
+                        top: 190px;
+                    "
+                />
+                <img
+                    id="myImg02"
+                    src="images/obstruct_generic.png"
+                    title="myImg02"
+                    style="
+                        position: absolute;
+                        width: 80px;
+                        height: 80px;
+                        left: 350px;
+                        top: 190px;
+                    "
+                />
+                <img
+                    id="myImg03"
+                    src="images/obstruct_t2a24.png"
+                    title="myImg03"
+                    style="
+                        position: absolute;
+                        width: 80px;
+                        height: 80px;
+                        left: 500px;
+                        top: 190px;
+                    "
+                />
+                <img
+                    id="myImg04"
+                    src="images/obstruct_t2a24.png"
+                    title="myImg04"
+                    style="
+                        position: absolute;
+                        width: 80px;
+                        height: 80px;
+                        left: 500px;
+                        top: 400px;
+                    "
+                />
+            </div>
 
+            <input
+                type="button"
+                value="Up+"
+                onTouchStart="{this.click(); event.preventDefault();}"
+                onclick="
+                    {
+                        movePlayer(0, -10);
+                    }
+                "
+            />
 
-<input type=button value="Right" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
-  document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) + 10 + 'px'
-  myCheckHit()     // checks for all collisions
-}">
+            <input
+                type="button"
+                value="Down+"
+                onTouchStart="{this.click(); event.preventDefault();}"
+                onclick="
+                    {
+                        movePlayer(0, 10);
+                    }
+                "
+            />
 
-<input type=button value="Down" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
-  document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) + 10 + 'px'
-  myCheckHit()     // checks for all collisions
-}">
+            <input
+                type="button"
+                value="Left+"
+                onTouchStart="{this.click(); event.preventDefault();}"
+                onclick="
+                    {
+                        movePlayer(-10, 0);
+                    }
+                "
+            />
 
+            <input
+                type="button"
+                value="Right+"
+                onTouchStart="{this.click(); event.preventDefault();}"
+                onclick="
+                    {
+                        movePlayer(10, 0);
+                    }
+                "
+            />
+            <br /><br />
+        </main>
+        <script>
+            player = document.getElementById("myImg01");
 
+            pTopParse = parseInt(player.style.top);
+            pLeftParse = parseInt(player.style.left);
 
-<input type=button value="Auto Right" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
-
-  clearInterval(myTimer01)
-  myTimer01 = setInterval(function(){
-     document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) + 10 + 'px'
-     myCheckHit()     // checks for all collisions
-  }, 50)
-
-
-}"><br><br>
-
-
-<img id="myImg01" src="myImgNew.jpg" title="myImg01" style="position:absolute; width:100px; height:80px; left: 50px; top:190px;">
-<img id="myImg02" src="myImgNew.jpg" title="myImg02" style="position:absolute; width:100px;  height:80px; left:350px; top:190px;">
-<img id="myImg03" src="myImgNew.jpg" title="myImg03" style="position:absolute; width:100px; height:80px;  left:500px; top:190px;">
-<img id="myImg04" src="myImgNew.jpg" title="myImg04" style="position:absolute; width:100px; height:80px; left:500px; top:400px;">
-
+            obstacles = ["myImg03", "myImg04"];
+            randObstacle = document.getElementById("myImg02");
+            stringRand = randObstacle;
+        </script>
+    </body>
+</html>
