@@ -94,15 +94,19 @@ document.onkeydown = function (e) {
     e = e || window.event;
     if (e.key === "W" || e.key === "w") {
         movePlayer(0, -10);
+        player.style.transform = "rotate(-90deg)";
     }
     if (e.key === "S" || e.key === "s") {
         movePlayer(0, 10);
+        player.style.transform = "rotate(90deg)";
     }
     if (e.key === "D" || e.key === "d") {
         movePlayer(10, 0);
+        player.style.transform = "rotate(0deg)";
     }
     if (e.key === "A" || e.key === "a") {
         movePlayer(-10, 0);
+        player.style.transform = "rotate(180deg)";
     }
 };
 
