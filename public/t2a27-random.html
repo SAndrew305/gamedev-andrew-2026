@@ -41,9 +41,7 @@
         // old myCheckHit logic
         function myCheckHit() {
             for (let i = 0; i < obstacles.length; i++) {
-                if (
-                    myHitOther("myImg01", obstacles[i] || "myImg01", "myImg02")
-                ) {
+                if (myHitOther("myImg01", obstacles[i] || "myImg01", "myImg02")) {
                     player.style.top = "190px";
                     player.style.left = "50px";
                     return;
@@ -213,57 +211,30 @@
         <h1 align="center"><font color="red">t2a27-random-fred.html</font></h1>
 
         <main>
-            <div
-                class="container"
-                style="position: relative; width: 850px; height: 500px"
-            >
+            <div class="container" style="position: relative; width: 850px; height: 500px">
                 <img
                     id="myImg01"
                     src="images/player_generic.png"
                     title="myImg01"
-                    style="
-                        position: absolute;
-                        width: 80px;
-                        height: 80px;
-                        left: 50px;
-                        top: 190px;
-                    "
+                    style="position: absolute; width: 80px; height: 80px; left: 50px; top: 190px"
                 />
                 <img
                     id="myImg02"
                     src="images/obstruct_generic.png"
                     title="myImg02"
-                    style="
-                        position: absolute;
-                        width: 80px;
-                        height: 80px;
-                        left: 350px;
-                        top: 190px;
-                    "
+                    style="position: absolute; width: 80px; height: 80px; left: 350px; top: 190px"
                 />
                 <img
                     id="myImg03"
                     src="images/obstruct_t2a24.png"
                     title="myImg03"
-                    style="
-                        position: absolute;
-                        width: 80px;
-                        height: 80px;
-                        left: 500px;
-                        top: 190px;
-                    "
+                    style="position: absolute; width: 80px; height: 80px; left: 500px; top: 190px"
                 />
                 <img
                     id="myImg04"
                     src="images/obstruct_t2a24.png"
                     title="myImg04"
-                    style="
-                        position: absolute;
-                        width: 80px;
-                        height: 80px;
-                        left: 500px;
-                        top: 400px;
-                    "
+                    style="position: absolute; width: 80px; height: 80px; left: 500px; top: 400px"
                 />
             </div>
 
