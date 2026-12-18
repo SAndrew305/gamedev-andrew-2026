@@ -43,7 +43,7 @@ function hitCheckWin(obj1, obj2, obj1PosX, obj1PosY) {
         console.error("Obstacle condition undefined");
         return;
     }
-    
+
     if (!Array.isArray(obj2)) {
         obj2 = [obj2];
     }
@@ -71,10 +71,22 @@ function checkBounds(obj1) {
     let maxY = container.clientHeight - obj1.offsetHeight;
 
     // object remains in container retaining original position
-    if (x < 0) obj1.style.left = "0px";
-    if (x > maxX) obj1.style.left = maxX + "px";
-    if (y < 0) obj1.style.top = "0px";
-    if (y > maxY) obj1.style.top = maxY + "px";
+    if (x < 0) {
+        obj1.style.left = "0px";
+        return true;
+    }
+    if (x > maxX) {
+        obj1.style.left = maxX + "px";
+        return true;
+    }
+    if (y < 0) {
+        obj1.style.top = "0px";
+        return true;
+    }
+    if (y > maxY) {
+        obj1.style.top = maxY + "px";
+        return true;
+    }
 }
 
 // change depending on level. this should be pretty general.
@@ -94,7 +106,7 @@ document.onkeydown = function (e) {
     }
 };
 
-console.log("obstacles =", obstacles)
+console.log("obstacles =", obstacles);
 console.log("winCondition =", winCondition);
 console.log("player =", player);
 
