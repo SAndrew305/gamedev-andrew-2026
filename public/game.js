@@ -54,7 +54,7 @@ function hitCheckWin(obj1, obj2, obj1PosX, obj1PosY) {
             alert("You Win, now go to the next level");
             obj1.style.left = obj1PosX + "px";
             obj1.style.top = obj1PosY + "px";
-            // location = "https://www.google.ca";
+            location = levelNext;
             return;
         }
     }
